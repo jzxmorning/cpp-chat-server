@@ -1,0 +1,37 @@
+syntax = "proto3";
+package test;
+import "google/protobuf/any.proto";
+enum PhoneType
+{
+    m_t = 0;
+    tel = 1;
+}
+message Address
+{
+    string home_address = 1; // 家庭地址
+    string unit_address = 2; // 单位地址
+}
+message PhoneNumber
+{
+        string number = 1;
+        PhoneType type = 2;
+}
+message PeopleInfo
+{
+   reserved 2;
+        string name = 1;
+        // int32 age = 2;
+       int32 birthday = 8;
+        repeated PhoneNumber phone = 3;
+        google.protobuf.Any data = 4;
+        oneof other_contact
+        {
+            string qq = 5;
+            string weixin = 6;
+        }
+        map<string,string> remark = 7;
+}
+message Contacts
+{
+        repeated PeopleInfo people = 1;
+}
